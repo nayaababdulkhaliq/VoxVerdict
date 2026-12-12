@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Sun, Moon, Menu, X } from "lucide-react";
+import { Sun, Moon } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
 import Waveform from "../ui/Waveform";
 
@@ -9,9 +9,7 @@ const links = [["Home", "/"], ["About", "/about"], ["Technology", "/technology"]
 
 export default function Navbar() {
   const { theme, toggle } = useTheme();
-  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const close = () => setOpen(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -24,7 +22,7 @@ export default function Navbar() {
     <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
       <a href="#main" className="skip">Skip to content</a>
       <div className="container nav-in">
-        <Link to="/" className="logo" aria-label="VoxVerdict home" onClick={close}>
+        <Link to="/" className="logo" aria-label="VoxVerdict home">
           <Waveform count={9} height={26} />
           <span>VoxVerdict</span>
         </Link>
@@ -55,27 +53,8 @@ export default function Navbar() {
           </button>
           <Link to="/signin" className="btn btn-ghost nav-cta">Sign In</Link>
           <Link to="/signup" className="btn btn-primary nav-cta">Sign Up</Link>
-          <button className="icon-btn burger" onClick={() => setOpen(!open)}
-            aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
         </div>
       </div>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div className="drawer" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}>
-            {links.map(([label, to]) => (
-              <Link key={to} to={to} className="d-link" onClick={close}>{label}</Link>
-            ))}
-            <div className="drawer-auth">
-              <Link to="/signin" className="btn btn-ghost" onClick={close}>Sign In</Link>
-              <Link to="/signup" className="btn btn-primary" onClick={close}>Sign Up</Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
   );
 }

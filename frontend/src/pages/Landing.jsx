@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Upload, Mic, Lock, Layers, Languages, Check, X, CloudUpload, AudioLines, ShieldCheck } from "lucide-react";
+import { ArrowRight, Lock, Layers, Languages, Check, X, CloudUpload, AudioLines, ShieldCheck } from "lucide-react";
 import Waveform from "../components/ui/Waveform";
 import Reveal from "../components/ui/Reveal";
+import VoiceStage from "../components/ui/VoiceStage";
+import Morph from "../components/ui/Morph";
 import "./landing.css";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -21,9 +23,22 @@ export default function Landing() {
       <section className="container hero">
         <div>
           <motion.p className="pill" {...rise(0)}><span className="dot" /> Urdu deepfake voice detection</motion.p>
-          <motion.h1 className="h-hero" {...rise(0.08)}>Real or Fake,<em>Let the Spectrum Decide.</em></motion.h1>
+          <motion.h1 className="h-hero" {...rise(0.08)}>
+            Real or Fake,
+            <em>
+              Let the{" "}
+              <span className="squiggle">
+                Spectrum
+                <svg viewBox="0 0 100 8" aria-hidden="true">
+                  <path pathLength="1" d="M2 4 Q 10 0 18 4 T 34 4 T 50 4 T 66 4 T 82 4 T 98 4" />
+                </svg>
+              </span>{" "}
+              Decide.
+            </em>
+          </motion.h1>
           <motion.p className="lead" {...rise(0.16)}>
-            Upload or record a voice clip. VoxVerdict analyses its spectrum and phase to tell you whether the voice is genuine or AI-generated.
+            Upload or record a voice clip.
+            <span className="lead-more"> VoxVerdict analyses its spectrum and phase to tell you whether the voice is genuine or AI-generated.</span>
           </motion.p>
           <motion.div className="hero-cta" {...rise(0.24)}>
             <Link to="/analyze" className="btn btn-primary btn-lg">Analyse Audio <ArrowRight size={18} className="arrow" /></Link>
@@ -36,16 +51,7 @@ export default function Landing() {
 
         <motion.div className="hero-visual" initial={{ opacity: 0, y: 30, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.8, delay: 0.2, ease }}>
-          <div className="hero-card glass">
-            <Waveform count={44} height={84} />
-            <p className="drop-title">Add a voice clip</p>
-            <p className="drop-sub">Upload a file or record from your microphone.</p>
-            <div className="drop-actions">
-              <Link to="/analyze" className="btn btn-primary"><Upload size={17} /> Upload file</Link>
-              <Link to="/analyze?mode=record" className="btn btn-ghost"><Mic size={17} /> Record</Link>
-            </div>
-            <ul className="drop-meta"><li>WAV · MP3 · FLAC · M4A</li><li>Up to 25 MB</li><li>Urdu speech</li></ul>
-          </div>
+          <VoiceStage />
           <span className="vchip ok"><Check size={15} /> Genuine</span>
           <span className="vchip bad"><X size={15} /> AI-generated</span>
         </motion.div>
@@ -62,11 +68,27 @@ export default function Landing() {
               <div className="step glass">
                 <span className="step-n">0{i + 1}</span>
                 <span className="step-ic"><Icon size={24} strokeWidth={1.5} /></span>
-                <h3>{t}</h3><p>{d}</p>
+                <div><h3>{t}</h3><p>{d}</p></div>
+                {i < steps.length - 1 && (
+                  <motion.span className="conn" aria-hidden="true" initial={{ scaleX: 0, scaleY: 0 }}
+                    whileInView={{ scaleX: 1, scaleY: 1 }} viewport={{ once: true, margin: "-15%" }}
+                    transition={{ duration: 0.9, delay: 0.3, ease }} />
+                )}
               </div>
             </Reveal>
           ))}
         </ol>
+      </section>
+
+      <section className="container section" style={{ paddingTop: 0 }}>
+        <div className="morph-sec">
+          <Reveal>
+            <p className="eyebrow">See the difference</p>
+            <h2 className="h-2">What does a fake voice <em>look like?</em></h2>
+            <p className="lead" style={{ marginTop: "1rem" }}>Drag the slider and watch how natural and synthetic speech differ in shape and spectrum.</p>
+          </Reveal>
+          <Reveal delay={0.1}><Morph /></Reveal>
+        </div>
       </section>
 
       <section className="container section" style={{ paddingTop: 0 }}>

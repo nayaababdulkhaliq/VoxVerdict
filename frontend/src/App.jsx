@@ -6,6 +6,7 @@ import Footer from "./components/layout/Footer";
 import Ribbons from "./components/ui/Ribbons";
 import Landing from "./pages/Landing";
 import ComingSoon from "./pages/ComingSoon";
+import TabBar from "./components/layout/TabBar";
 
 const Page = ({ children }) => (
   <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
@@ -35,6 +36,7 @@ export default function App() {
         </AnimatePresence>
       </main>
       <Footer />
+      <TabBar />
     </>
   );
 }
