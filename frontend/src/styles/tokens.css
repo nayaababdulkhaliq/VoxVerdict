@@ -1,0 +1,31 @@
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7ece3; --bg-soft: #fcf5ee; --surface: rgba(255,251,247,.78); --surface-solid: #fffaf5;
+  --ink: #2a1a1d; --ink-2: #66565a; --ink-3: #94838a;
+  --brand: #7a1b2d; --brand-hover: #961f36; --brand-text: #7a1b2d; --on-brand: #fff7f2;
+  --line: rgba(122,27,45,.14); --line-strong: rgba(122,27,45,.3);
+  --ok: #2f6f55; --bad: #c4432b;
+  --shadow-md: 0 12px 32px -12px rgba(80,20,30,.25);
+  --shadow-lg: 0 32px 64px -24px rgba(80,20,30,.35);
+  --ribbon-op: .9;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #150b0e; --bg-soft: #1f1116; --surface: rgba(40,23,28,.72); --surface-solid: #26161b;
+  --ink: #f6e9e0; --ink-2: #c4b0b0; --ink-3: #8f7b7e;
+  --brand: #b8344f; --brand-hover: #cf4f68; --brand-text: #e27a8f; --on-brand: #fff;
+  --line: rgba(226,122,143,.16); --line-strong: rgba(226,122,143,.34);
+  --ok: #5fb592; --bad: #ee7a62;
+  --shadow-md: 0 12px 32px -12px rgba(0,0,0,.6);
+  --shadow-lg: 0 32px 64px -24px rgba(0,0,0,.7);
+  --ribbon-op: .5;
+}
+:root {
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --fs-hero: clamp(2.3rem, 4.2vw, 3.6rem);
+  --fs-h2: clamp(1.7rem, 2.8vw, 2.4rem);
+  --fs-h3: 1.1rem; --fs-lead: 1.0625rem; --fs-sm: .875rem; --fs-xs: .75rem;
+  --r-md: 16px; --r-lg: 24px; --nav-h: 68px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
