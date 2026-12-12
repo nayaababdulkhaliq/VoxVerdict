@@ -10,7 +10,7 @@ import "./landing.css";
 const ease = [0.22, 1, 0.36, 1];
 const rise = (d) => ({ initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.7, delay: d, ease } });
 
-const trust = [[Lock, "Audio is never stored"], [Layers, "Spectrum + phase analysis"], [Languages, "Built for Urdu"]];
+const trust = [[Lock, "Audio is never stored"], [Layers, "Speech + phase analysis"], [Languages, "Built for Urdu"]];
 const steps = [
   [CloudUpload, "Upload or record", "Add a file, or record straight from your browser."],
   [AudioLines, "We analyse the signal", "The model studies both the spectrum and the phase of the voice."],
@@ -38,7 +38,7 @@ export default function Landing() {
           </motion.h1>
           <motion.p className="lead" {...rise(0.16)}>
             Upload or record a voice clip.
-            <span className="lead-more"> VoxVerdict analyses its spectrum and phase to tell you whether the voice is genuine or AI-generated.</span>
+            <span className="lead-more"> VoxVerdict analyses the speech and its phase patterns to tell you whether the voice is genuine or AI-generated.</span>
           </motion.p>
           <motion.div className="hero-cta" {...rise(0.24)}>
             <Link to="/analyze" className="btn btn-primary btn-lg">Analyse Audio <ArrowRight size={18} className="arrow" /></Link>
@@ -101,10 +101,10 @@ export default function Landing() {
             <div className="bento-card glass">
               <div>
                 <h3>Two views of every voice</h3>
-                <p>Many detectors only look at the spectrum. VoxVerdict also reads the phase of the signal, where synthetic voices can leave traces.</p>
+                <p>Many detectors rely on a single view. VoxVerdict pairs a pretrained speech model with a separate look at the phase of the signal, where synthetic voices can leave traces.</p>
               </div>
               <div className="dual">
-                <div><small>Spectrum</small><Waveform count={40} height={36} /></div>
+                <div><small>Speech</small><Waveform count={40} height={36} /></div>
                 <div><small>Phase</small><Waveform count={40} height={36} seed={3} className="alt" /></div>
               </div>
             </div>

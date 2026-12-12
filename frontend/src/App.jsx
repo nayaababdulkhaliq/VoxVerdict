@@ -7,6 +7,8 @@ import Ribbons from "./components/ui/Ribbons";
 import Landing from "./pages/Landing";
 import ComingSoon from "./pages/ComingSoon";
 import TabBar from "./components/layout/TabBar";
+import About from "./pages/About";
+import Technology from "./pages/Technology";
 
 const Page = ({ children }) => (
   <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
@@ -15,7 +17,7 @@ const Page = ({ children }) => (
   </motion.div>
 );
 
-const upcoming = ["about", "technology", "faq", "history", "analyze", "result", "signin", "signup"];
+const upcoming = ["faq", "history", "analyze", "result", "signin", "signup"];
 
 export default function App() {
   const location = useLocation();
@@ -29,6 +31,8 @@ export default function App() {
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<Page><Landing /></Page>} />
+            <Route path="/about" element={<Page><About /></Page>} />
+            <Route path="/technology" element={<Page><Technology /></Page>} />
             {upcoming.map((p) => (
               <Route key={p} path={`/${p}`} element={<Page><ComingSoon name={p} /></Page>} />
             ))}
