@@ -1,0 +1,21 @@
+.boot { min-height: 50vh; }
+
+.um { position: relative; }
+.avatar-btn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 500 .95rem var(--font-body);
+  color: var(--on-brand); background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--brand) 70%, #fff), var(--brand));
+  transition: transform .25s var(--ease); }
+.avatar-btn:hover { transform: scale(1.06); }
+.avatar-btn.sm { width: 46px; height: 46px; flex: none; cursor: default; }
+.avatar-btn.sm:hover { transform: none; }
+.menu { position: absolute; right: 0; top: calc(100% + 12px); z-index: 70; min-width: 250px; padding: .5rem; border-radius: var(--r-md); background: var(--surface-solid); }
+.menu-head { display: grid; padding: .7rem .8rem .8rem; margin-bottom: .3rem; border-bottom: 1px solid var(--line); }
+.menu-head small { color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; }
+.menu a, .menu button { display: flex; align-items: center; gap: .7rem; width: 100%; padding: .65rem .8rem; border-radius: 10px;
+  font-size: .93rem; text-align: left; color: var(--ink-2); transition: background .2s, color .2s; }
+.menu a:hover, .menu button:hover { background: var(--line); color: var(--ink); }
+
+.sheet-user { display: flex; align-items: center; gap: .9rem; padding: .4rem .25rem 1rem; border-bottom: 1px solid var(--line); }
+.sheet-user div { display: grid; min-width: 0; }
+.sheet-user small { color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; }
+.sheet .row { display: flex; align-items: center; gap: .9rem; width: 100%; padding: .95rem .25rem; font-size: 1.05rem; text-align: left; }
+.sheet .row svg { color: var(--brand-text); }

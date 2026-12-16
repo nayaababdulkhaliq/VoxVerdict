@@ -4,7 +4,9 @@ import { BrowserRouter } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import "./styles/tokens.css";
 import "./styles/base.css";
+import "./styles/account.css";
 import { ThemeProvider } from "./context/ThemeContext";
+import { AuthProvider } from "./context/AuthContext";
 import App from "./App";
 
 createRoot(document.getElementById("root")).render(
@@ -12,7 +14,9 @@ createRoot(document.getElementById("root")).render(
     <BrowserRouter>
       <MotionConfig reducedMotion="user">
         <ThemeProvider>
-          <App />
+          <AuthProvider>
+            <App />
+          </AuthProvider>
         </ThemeProvider>
       </MotionConfig>
     </BrowserRouter>

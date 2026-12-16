@@ -3,7 +3,7 @@ import Waveform from "../ui/Waveform";
 
 const cols = [
   ["Product", [["Analyse audio", "/analyze"], ["History", "/history"]]],
-  ["Learn", [["About", "/about"], ["Technology", "/technology"], ["FAQ", "/faq"]]],
+  ["Learn", [["About", "/about"], ["Technology", "/technology"], ["FAQ", "/faq"], ["Privacy", "/privacy"]]],
   ["Account", [["Sign in", "/signin"], ["Sign up", "/signup"]]],
 ];
 
@@ -24,7 +24,7 @@ export default function Footer() {
       </div>
       <div className="container foot-base">
         <span>© {new Date().getFullYear()} VoxVerdict · Final Year Project</span>
-        <span>Results are decision support, not legal proof.</span>
+        <span>Results are decision support, not legal proof. <Link to="/privacy" className="foot-link">Privacy</Link></span>
       </div>
     </footer>
   );
