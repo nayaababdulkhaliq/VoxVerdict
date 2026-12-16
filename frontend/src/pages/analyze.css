@@ -1,0 +1,78 @@
+.az { padding-top: calc(var(--nav-h, 64px) + 24px); padding-bottom: 64px; }
+.az-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
+.az-title { font-size: clamp(2.2rem, 4.5vw, 3.2rem); margin: 10px 0 14px; }
+.az-lede { color: var(--ink-2); font-size: 1.05rem; line-height: 1.6; max-width: 46ch; }
+.az-steps { list-style: none; padding: 0; margin: 28px 0 22px; display: grid; gap: 14px; }
+.az-steps li { display: flex; gap: 14px; align-items: flex-start; color: var(--ink-2); line-height: 1.5; }
+.az-steps b { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--brand); color: #fff; font-size: .85rem; }
+.az-privacy { display: flex; gap: 8px; align-items: center; color: var(--ink-3); font-size: .92rem; }
+
+.az-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md, 0 10px 30px rgba(0,0,0,.08)); padding: 24px; display: grid; gap: 18px; }
+
+.az-tabs { display: inline-flex; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px; justify-self: start; }
+.az-tabs button { display: inline-flex; gap: 8px; align-items: center; border: 0; background: transparent; color: var(--ink-2);
+  padding: 9px 18px; border-radius: 999px; font: inherit; cursor: pointer; }
+.az-tabs button.on { background: var(--brand); color: #fff; }
+.az-tabs button:disabled { opacity: .5; cursor: not-allowed; }
+
+.az-drop { position: relative; display: grid; justify-items: center; gap: 6px; text-align: center; padding: 44px 20px;
+  border: 2px dashed var(--line); border-radius: var(--r-md); color: var(--ink-2); cursor: pointer;
+  transition: border-color .2s, background .2s; }
+.az-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.az-drop:hover, .az-drop.drag, .az-drop:focus-within { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 6%, transparent); }
+.az-drop strong { color: var(--ink); font-size: 1.05rem; }
+.az-drop small { color: var(--ink-3); margin-top: 6px; }
+.az-drop svg { color: var(--brand-text, var(--brand)); }
+
+.az-rec { display: grid; justify-items: center; gap: 8px; padding: 18px 0 6px; }
+.az-mic-wrap { position: relative; width: 104px; height: 104px; display: grid; place-items: center; }
+.az-ring { position: absolute; inset: 0; border-radius: 50%; background: var(--brand); opacity: .14;
+  transform: scale(calc(1 + var(--lvl, 0) * .45)); transition: transform .08s linear; }
+.az-mic { position: relative; width: 76px; height: 76px; border-radius: 50%; border: 0; display: grid; place-items: center;
+  background: var(--brand); color: #fff; cursor: pointer; box-shadow: var(--shadow-md, 0 8px 20px rgba(0,0,0,.18)); }
+.az-mic.stop { background: var(--bad); }
+.az-mic:disabled { opacity: .7; cursor: wait; }
+.az-timer { font-variant-numeric: tabular-nums; font-size: 1.5rem; color: var(--ink); }
+.az-hint { color: var(--ink-3); text-align: center; max-width: 34ch; margin: 0; }
+
+.az-file { display: grid; gap: 14px; border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px; background: var(--bg); }
+.az-file-head { display: flex; align-items: center; gap: 12px; }
+.az-file-ico { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand-text, var(--brand)); }
+.az-file-meta { min-width: 0; flex: 1; display: grid; gap: 2px; }
+.az-file-meta strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
+.az-file-meta span { color: var(--ink-3); font-size: .88rem; }
+.az-x { flex: none; border: 0; background: transparent; color: var(--ink-2); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
+.az-x:hover:not(:disabled) { background: var(--line); }
+.az-x:disabled { opacity: .4; cursor: not-allowed; }
+.az-audio { width: 100%; }
+
+.az-error { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-md);
+  color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); border: 1px solid color-mix(in srgb, var(--bad) 30%, transparent); }
+.az-error svg { flex: none; margin-top: 2px; }
+
+.az-actions .btn { width: 100%; justify-content: center; }
+.az-actions .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.az-loading { display: grid; gap: 12px; justify-items: stretch; }
+.az-load-row { display: flex; gap: 10px; align-items: center; color: var(--ink-2); }
+.az-bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.az-bar i { display: block; height: 100%; width: 38%; border-radius: 99px; background: var(--brand); animation: az-slide 1.3s ease-in-out infinite; }
+@keyframes az-slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(290%); } }
+.spin { animation: az-spin 1s linear infinite; }
+@keyframes az-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .az-bar i, .spin { animation-duration: 3s; } .az-ring { transition: none; } }
+
+.az-note { display: flex; gap: 8px; align-items: flex-start; color: var(--ink-3); font-size: .88rem; line-height: 1.5; margin: 0; }
+.az-note svg { flex: none; margin-top: 3px; }
+.az-note a { color: var(--brand-text, var(--brand)); text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .az { padding-top: 16px; padding-bottom: 96px; } /* room for the bottom tab bar */
+  .az-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .az-steps { display: none; }
+  .az-card { padding: 18px; box-shadow: none; }
+  .az-drop { padding: 34px 16px; }
+}

@@ -13,7 +13,9 @@ import Faq from "./pages/Faq";
 import Privacy from "./pages/Privacy";
 import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
-import ComingSoon from "./pages/ComingSoon";
+import Analyze from "./pages/Analyze";
+import Result from "./pages/Result";
+import HistoryPage from "./pages/History";
 
 const Page = ({ children }) => (
   <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
@@ -22,7 +24,6 @@ const Page = ({ children }) => (
   </motion.div>
 );
 
-const upcoming = ["analyze", "result"];
 
 export default function App() {
   const location = useLocation();
@@ -42,10 +43,9 @@ export default function App() {
             <Route path="/privacy" element={<Page><Privacy /></Page>} />
             <Route path="/signin" element={<Page><GuestOnly><Auth mode="in" /></GuestOnly></Page>} />
             <Route path="/signup" element={<Page><GuestOnly><Auth mode="up" /></GuestOnly></Page>} />
-            <Route path="/history" element={<Page><RequireAuth><ComingSoon name="history" /></RequireAuth></Page>} />
-            {upcoming.map((p) => (
-              <Route key={p} path={`/${p}`} element={<Page><ComingSoon name={p} /></Page>} />
-            ))}
+            <Route path="/analyze" element={<Page><Analyze /></Page>} />
+            <Route path="/result" element={<Page><Result /></Page>} />   
+            <Route path="/history" element={<Page><RequireAuth><HistoryPage /></RequireAuth></Page>} />
             <Route path="*" element={<Page><NotFound /></Page>} />
           </Routes>
         </AnimatePresence>
