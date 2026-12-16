@@ -51,6 +51,21 @@ try:
 except Exception:
     display = print
 
+# --- RAM monitor: prints memory use every 20 s so a crash can be located (set RAM_LOG=0 to disable) ---
+def _start_ram_monitor():
+    try:
+        import psutil, threading
+        def _loop():
+            while True:
+                vm = psutil.virtual_memory()
+                print(f"      [RAM {vm.used / 1e9:.1f} / {vm.total / 1e9:.1f} GB]", flush=True)
+                time.sleep(20)
+        threading.Thread(target=_loop, daemon=True).start()
+    except Exception:
+        pass
+if os.environ.get("RAM_LOG", "1") == "1":
+    _start_ram_monitor()
+
 # =============================================================================
 # 0. CONFIG
 # =============================================================================
@@ -61,7 +76,7 @@ CFG = dict(
     N_FAKE=6000, MAX_PER_ATTACK=3500, MAX_PER_FAKE_SPK=150, SCAN_CAP_FAKE=20000,
     N_REAL_KATH=4500, MAX_PER_REAL_SPK=80, SCAN_CAP_REAL=12000,
     CSALT_N_BONAFIDE=2500, CSALT_N_PER_ATTACK=1500, CSALT_MAX_PER_SPK=1000,
-    SHUFFLE_BUF=1000,
+    SHUFFLE_BUF=1000, STREAM_BATCH=16,
     SPLIT=(0.60, 0.20, 0.20),               # speaker-disjoint train / val / test
     # --- training ---
     EPOCHS=15, SSL_EPOCHS=8, PATIENCE=4, SSL_FT_LAYERS=2, SSL_LR=5e-5, CROSS_MAX=2000,
@@ -80,6 +95,9 @@ if RUN_MODE == "lite":                               # 3 seeds, no baselines, no
     CFG.update(RUN_BASELINES=False, RUN_DESIGN_SEARCH=False)
 elif RUN_MODE == "deploy":                           # 1 seed, no baselines, no design search (fastest, for the website)
     CFG.update(SEEDS=[42], RUN_BASELINES=False, RUN_DESIGN_SEARCH=False)
+if os.environ.get("LOW_RAM") == "1":                  # smaller dataset, use if the session still runs out of RAM
+    CFG.update(N_FAKE=3000, N_REAL_KATH=2200, CSALT_N_BONAFIDE=1300, CSALT_N_PER_ATTACK=800, SHUFFLE_BUF=100, STREAM_BATCH=8)
+print("LOW_RAM:", os.environ.get("LOW_RAM") == "1")
 print("RUN_MODE:", RUN_MODE, "| seeds:", CFG["SEEDS"], "| baselines:", CFG["RUN_BASELINES"], "| design search:", CFG["RUN_DESIGN_SEARCH"])
 
 SR = CFG["SR"]
@@ -191,7 +209,14 @@ def stream_rows(repo, config, split, token, shuffle=True):
     kw = dict(split=split, streaming=True)
     if token:
         kw["token"] = token
-    ds = load_dataset(repo, config, **kw) if config else load_dataset(repo, **kw)
+    def _open(extra):
+        k = {**kw, **extra}
+        return load_dataset(repo, config, **k) if config else load_dataset(repo, **k)
+    try:
+        ds = _open(dict(batch_size=CFG["STREAM_BATCH"]))      # RAM FIX: small batches instead of one giant row-group
+    except Exception as e:
+        print(f"   (batch_size option not supported, falling back: {str(e)[:80]})")
+        ds = _open({})
     col = None
     try:
         if ds.features:
@@ -216,6 +241,7 @@ def collect_source(name, label, repo, config, splits, n_max, scan_cap, cap_attac
     waves, recs = [], []
     c_atk, c_spk = Counter(), Counter()
     scanned = fails = 0
+    stop = False
     t0 = time.time()
     for split in splits:
         if len(recs) >= n_max or scanned >= scan_cap:
@@ -230,6 +256,15 @@ def collect_source(name, label, repo, config, splits, n_max, scan_cap, cap_attac
                 scanned += 1
                 if scanned > scan_cap or len(recs) >= n_max:
                     break
+                if scanned % 50 == 0:
+                    try:
+                        import psutil
+                        if psutil.virtual_memory().percent > 90:
+                            print(f"   [{name}] !! RAM above 90% - stopping early with {len(recs)} clips to avoid a crash")
+                            stop = True
+                            break
+                    except Exception:
+                        pass
                 m = meta_fn(row, len(recs))
                 if c_atk[m["attack"]] >= cap_attack or c_spk[m["spk"]] >= cap_spk:
                     continue
@@ -251,8 +286,11 @@ def collect_source(name, label, repo, config, splits, n_max, scan_cap, cap_attac
                 c_spk[m["spk"]] += 1
                 if len(recs) % 500 == 0:
                     print(f"   [{name}] {len(recs)}/{n_max} kept ({scanned} scanned, {time.time()-t0:.0f}s)")
+                    gc.collect()
         except Exception as e:
             print(f"   [{name}] stream interrupted: {str(e)[:150]}")
+        if stop:
+            break
     print(f"   [{name}] done: kept {len(recs)}, scanned {scanned}, skipped/corrupt {fails}")
     return waves, recs
 
@@ -340,7 +378,7 @@ def collect_csalt(token):
             return None if out is None else (out, atk, k)
         except Exception:
             return None
-    with ThreadPoolExecutor(16) as ex:
+    with ThreadPoolExecutor(4) as ex:
         res = list(ex.map(work, chosen))
     waves, recs = [], []
     for r in res:
@@ -386,7 +424,7 @@ def load_or_build_dataset():
     mp = os.path.join(CFG["CACHE_DIR"], f"meta_{key}.csv")
     if os.path.exists(wp) and os.path.exists(mp):
         print(f"Cache hit -> {wp} (skipping download)")
-        return np.load(wp, mmap_mode=None), pd.read_csv(mp)
+        return np.load(wp, mmap_mode="r"), pd.read_csv(mp)   # RAM FIX: read clips from disk on demand
     print("Cache miss -> streaming datasets from the Hugging Face Hub ...")
     if SMOKE:
         waves, recs = build_smoke_data()
@@ -411,7 +449,12 @@ def load_or_build_dataset():
     meta = pd.DataFrame(recs)
     if len(meta) == 0:
         raise RuntimeError("No data could be loaded - check the messages above (network / HF token).")
-    wave = np.stack(waves).astype(np.float16)
+    wave = np.empty((len(waves), len(waves[0])), dtype=np.float16)   # RAM FIX: fill in place, free each clip as we go
+    for i in range(len(waves)):
+        wave[i] = waves[i]
+        waves[i] = None
+    del waves
+    gc.collect()
     np.save(wp, wave)
     meta.to_csv(mp, index=False)
     print(f"Saved cache: {wave.shape} -> {wp}")
