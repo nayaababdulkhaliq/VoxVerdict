@@ -1,5 +1,6 @@
 from flask import Flask, jsonify, request
 from flask_cors import CORS
+from analysis import bp as analysis_bp      
 
 from auth import bp as auth_bp
 from config import Config
@@ -16,6 +17,7 @@ def create_app():
     db.init_app(app)
     limiter.init_app(app)
     app.register_blueprint(auth_bp)
+    app.register_blueprint(analysis_bp)
 
     with app.app_context():
         try:
